@@ -4,7 +4,7 @@ export const userTypeDefs = `#graphql
 type User {
     _id: ID
     name: String
-    Username: String
+    username: String
     email: String
     password: String
 }
@@ -45,7 +45,7 @@ type Follow {
 
 # read opration (GET)
   type Query {
-    getUserById(id: ID): User
+    getUserById(id: ID!): User
 }
 
   # write opration (POST, PUT, DELETE, PATCH)
@@ -81,7 +81,7 @@ export const userResolvers = {
         loginUser: async (_, args) => {
             const { email, password } = args
 
-            const token = await User.login(email, password)
+            const token = await User.loginUser(email, password)
 
             return token
         }
