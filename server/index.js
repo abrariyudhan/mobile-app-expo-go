@@ -2,12 +2,13 @@ import 'dotenv/config';
 import { startStandaloneServer } from '@apollo/server/standalone';
 import { ApolloServer } from '@apollo/server';
 import { userResolvers, userTypeDefs } from './schemas/userSchema.js';
+import { postResolvers, postTypeDefs } from './schemas/postSchema.js';
 import User from './models/user.js';
 import { verifyToken } from './helpers/jwt.js';
 
 const server = new ApolloServer({
-    typeDefs: [userTypeDefs],
-    resolvers: [userResolvers],
+    typeDefs: [userTypeDefs, postTypeDefs],
+    resolvers: [userResolvers, postResolvers],
 })
 
 
