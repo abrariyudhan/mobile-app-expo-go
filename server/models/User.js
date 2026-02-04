@@ -12,7 +12,7 @@ export default class User {
     }
 
     static async registerUser(username, email, password) {
-        const collection = this.getCollection()        
+        const collection = this.getCollection()
         if (password.length < 5) {
             throw new Error("Password must be at least 5 characters long")
         }
@@ -37,7 +37,10 @@ export default class User {
         const isValidPassword = comparePassword(password, user.password)
         if (!isValidPassword) throw new Error("invalid email or password")
 
-        const token = signToken({ _id: user._id, email: user.email })
+        const token = signToken({ 
+            _id: user._id, 
+            email: user.email, 
+            username: user.username })
 
         return token
 
@@ -45,11 +48,11 @@ export default class User {
 
     // findUserById untuk keperluan authN
     static async findUserById(id) {
-		const collection = this.getCollection()
-		const _id = new ObjectId(id)
-		const user = await collection.findOne({ _id: _id })
-		return user
-	}
+        const collection = this.getCollection()
+        const _id = new ObjectId(id)
+        const user = await collection.findOne({ _id: _id })
+        return user
+    }
 
 
 

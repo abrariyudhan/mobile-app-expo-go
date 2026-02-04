@@ -1,56 +1,39 @@
 import User from "../models/user.js";
 
 export const userTypeDefs = `#graphql
+
+type UserDetail {
+    _id: ID
+    name: String
+    username: String
+    email: String
+  }
+
 type User {
     _id: ID
     name: String
     username: String
     email: String
     password: String
+    followersDetail: [UserDetail]
+    followingsDetail: [UserDetail]
 }
 
-type Post {
-    _id: ID
-    content: String
-    tags: [String]
-    imgUrl: String
-    authorId: ID
-    comments: [Comment]
-    likes: [Like]
-    createdAt: String
-    updatedAt: String
-}
-
-type Comment {
-    content : String
+input UserInput {
+    name: String
     username: String
-    createdAt: String
-    updatedAt: String
-    }
-
-
-type Like {
-    username: String
-    createdAt: String
-    updatedAt: String
-    }
-
-type Follow {
-    _id: ID
-    followerId: ID
-    followingId: ID
-    createdAt: String
-    updatedAt: String
+    email: String
+    password: String
 }
 
 # read opration (GET)
   type Query {
-    getUserById(id: ID!): User
+    getUserById(_id: ID!): User
 }
 
   # write opration (POST, PUT, DELETE, PATCH)
   type Mutation {
-    registerUser(username: String, email: String, password: String): String
+    registerUser(newUser: UserInput): String
     loginUser(email: String, password: String): String}
 `;
 
