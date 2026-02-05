@@ -1,64 +1,97 @@
 import Post from "../models/Post.js";
 
 export const postTypeDefs = `#graphql
+type Author {
+  username: String
+  }
 
 type Post {
-    _id: ID
-    content: String
-    tags: [String]
-    imgUrl: String
-    authorId: ID
-    comments: [Comment]
-    likes: [Like]
-    createdAt: String
-    updatedAt: String
-}
+  _id: ID
+  content: String
+  tags: [String]
+  imgUrl: String
+  authorId: ID
+  author: Author
+  comments: [Comment]
+  likes: [Like]
+  createdAt: String
+  updatedAt: String
+  }
 
 type Comment {
-    content: String
-    username: String
-    cretedAt: String
-    updatedAt: String
-}
+  content: String
+  username: String
+  createdAt: String
+  updatedAt: String
+  }
 
 type Like {
-    username: String
-    createdAt: String
-    updatedAt: String
-}
+  username: String
+  createdAt: String
+  updatedAt: String
+  }
 
 input PostInput {
-    content: String
-    tags: [String]
-    imgUrl: String
-    authorId: ID  
-}
+  content: String
+  tags: [String]
+  imgUrl: String
+  }
 
+input CommentInput {
+  content: String
+  }
 
 # read opration (GET)
-  type Query {
-    getPost(id: ID!): Post
-}
+type Query {
+  getAllPost: [Post]
+  getPostById(_id: ID!): Post
+  }
 
   # write opration (POST, PUT, DELETE, PATCH)
-  type Mutation {
-    addPost(content: String, tags: [String], imgUrl: String): String
-}
+type Mutation {
+  addPost(newPost: PostInput): String
+  addLike(postId: ID): String
+  addComment(postId: ID, newComment: CommentInput): String
+   }
 `;
 
 export const postResolvers = {
-    Query: {
-        getPost : async (_, args, context) => {
-            const user = await context.authN()
+  Query: {
+    getAllPost: async (_, args, contextValue) => {
+      const user = await contextValue.authN()
+      const posts = await Post.getAllPost();
+      return posts;
+    },
+    getPostById: async (_, args, contextValue) => {
+      const user = await contextValue.authN()
+      const post = await Post.getPostById(args._id);
+      return post;
     }
-},
 
-    Mutation: {
-        addPost: async (_, args, context) => {
-            const user = await context.authN()
+  },
 
+  Mutation: {
+    addPost: async (_, args, contextValue) => {
+      const user = await contextValue.authN()
+      const { content, tags, imgUrl } = args.newPost
+      const post = await Post.addPost({ content, tags, imgUrl, authorId: user._id });
+
+      return `Successfully added post`
+    },
+
+    addLike: async (_, args, contextValue) => {
+      const user = await contextValue.authN();
+      const like = await Post.addLike(args.postId, user.username);
+      return like;
+    },
+
+    addComment: async (_, args, contextValue) => {
+      const user = await contextValue.authN();
+      const { content } = args.newComment;
+      const newComment = await Post.addComment(args.postId, { content }, user.username);
+      return newComment;
     }
-}
+  }
 
 }
 
