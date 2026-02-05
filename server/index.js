@@ -3,12 +3,13 @@ import { startStandaloneServer } from '@apollo/server/standalone';
 import { ApolloServer } from '@apollo/server';
 import { userResolvers, userTypeDefs } from './schemas/userSchema.js';
 import { postResolvers, postTypeDefs } from './schemas/postSchema.js';
+import { followResolvers, followTypeDefs } from './schemas/followSchema.js';
 import User from './models/user.js';
 import { verifyToken } from './helpers/jwt.js';
 
 const server = new ApolloServer({
-    typeDefs: [userTypeDefs, postTypeDefs],
-    resolvers: [userResolvers, postResolvers],
+    typeDefs: [userTypeDefs, postTypeDefs, followTypeDefs],
+    resolvers: [userResolvers, postResolvers, followResolvers],
 })
 
 
