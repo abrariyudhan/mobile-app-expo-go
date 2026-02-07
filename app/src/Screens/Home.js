@@ -195,33 +195,163 @@ export default function Home({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#f5f5f5' },
-    header: { alignItems: 'center', paddingVertical: 14, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#e5e5e5' },
-    headerLogo: { width: 36, height: 36 },
-    // Style untuk What's New
-    composeRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14, backgroundColor: '#fff', marginBottom: 8 },
-    composeAvatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#eee', justifyContent: 'center', alignItems: 'center' },
-    composeAvatarText: { color: '#666', fontSize: 20, fontWeight: '400' },
-    composePlaceholder: { marginLeft: 14, color: '#888', fontSize: 15 },
+    container: {
+        flex: 1,
+        backgroundColor: '#f5f5f5',
+    },
+    header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingHorizontal: 16,
+        paddingVertical: 14,
+        backgroundColor: '#fff',
+        borderBottomWidth: 1,
+        borderBottomColor: '#e5e5e5',
+    },
+    headerLogo: {
+        width: 36,
+        height: 36,
+    },
+    headerTitle: {
+        fontSize: 17,
+        fontWeight: '700',
+        color: '#1a1a1a',
+    },
+    
+    // --- Compose Section (What's New) ---
+    composeRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 16,
+        paddingVertical: 14,
+        backgroundColor: '#fff',
+        marginBottom: 8,
+    },
+    composeAvatar: {
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        backgroundColor: '#eee',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    composeAvatarText: {
+        color: '#666',
+        fontSize: 20,
+        fontWeight: '400',
+    },
+    composePlaceholder: {
+        marginLeft: 14,
+        color: '#888',
+        fontSize: 15,
+    },
 
-    postItem: { flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 14, backgroundColor: '#fff' },
-    postLeft: { marginRight: 12, alignItems: 'center' },
-    avatarContainer: { alignItems: 'center', flex: 1 },
-    avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#1e309b', justifyContent: 'center', alignItems: 'center' },
-    avatarText: { color: '#fff', fontSize: 18, fontWeight: '700' },
-    threadLine: { width: 2, flex: 1, backgroundColor: '#e0e0e0', marginTop: 8, borderRadius: 1 },
-    postRight: { flex: 1 },
-    postHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
-    authorRow: { flexDirection: 'row', alignItems: 'center' },
-    authorName: { color: '#1a1a1a', fontSize: 15, fontWeight: '700' },
-    timestamp: { color: '#999', fontSize: 13, marginLeft: 8 },
-    contentText: { color: '#333', fontSize: 15, lineHeight: 22, marginBottom: 10 },
-    tagsText: { color: '#1e309b', fontSize: 14, fontWeight: '500', marginBottom: 10 },
-    imageContainer: { marginBottom: 12, borderRadius: 16, overflow: 'hidden' },
-    postImage: { width: '100%', height: 200, backgroundColor: '#f0f0f0' },
-    actionsRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-    actionButton: { flexDirection: 'row', alignItems: 'center', marginRight: 24, paddingVertical: 4 },
-    actionIcon: { fontSize: 20, color: '#666' },
-    actionCount: { color: '#666', fontSize: 13, marginLeft: 6 },
-    separator: { height: 1, backgroundColor: '#f0f0f0' }
+    // --- Post Item Structure ---
+    postItem: {
+        flexDirection: 'row',
+        paddingHorizontal: 16,
+        paddingVertical: 14,
+        backgroundColor: '#fff',
+    },
+    postLeft: {
+        marginRight: 12,
+        alignItems: 'center',
+    },
+    avatarContainer: {
+        alignItems: 'center',
+        flex: 1,
+    },
+    avatar: {
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        backgroundColor: '#1e309b',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    avatarText: {
+        color: '#fff',
+        fontSize: 18,
+        fontWeight: '700',
+    },
+    threadLine: {
+        width: 2,
+        flex: 1,
+        backgroundColor: '#e0e0e0',
+        marginTop: 8,
+        borderRadius: 1,
+    },
+
+    // --- Post Content ---
+    postRight: {
+        flex: 1,
+    },
+    postHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        marginBottom: 4,
+    },
+    authorRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    authorName: {
+        color: '#1a1a1a',
+        fontSize: 15,
+        fontWeight: '700',
+    },
+    timestamp: {
+        color: '#999',
+        fontSize: 13,
+        marginLeft: 8,
+    },
+    contentText: {
+        color: '#333',
+        fontSize: 15,
+        lineHeight: 22,
+        marginBottom: 10,
+    },
+    tagsText: {
+        color: '#1e309b',
+        fontSize: 14,
+        fontWeight: '500',
+        marginBottom: 10,
+    },
+    
+    // --- Media & Actions ---
+    imageContainer: {
+        marginBottom: 12,
+        borderRadius: 16,
+        overflow: 'hidden',
+    },
+    postImage: {
+        width: '100%',
+        height: 200,
+        backgroundColor: '#f0f0f0',
+    },
+    actionsRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: 8,
+    },
+    actionButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginRight: 24,
+        paddingVertical: 4,
+    },
+    actionIcon: {
+        fontSize: 20,
+        color: '#666',
+    },
+    actionCount: {
+        color: '#666',
+        fontSize: 13,
+        marginLeft: 6,
+    },
+    separator: {
+        height: 1,
+        backgroundColor: '#f0f0f0',
+    },
 });
