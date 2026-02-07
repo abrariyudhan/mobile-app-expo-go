@@ -87,7 +87,7 @@ export default function Home({ navigation }) {
     const fetchPosts = async () => {
         try {
             const token = await SecureStore.getItemAsync('access_token');
-            const res = await fetch('http://192.168.1.38:3000/', {
+            const res = await fetch('https://yudhan.web.id/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -129,7 +129,7 @@ export default function Home({ navigation }) {
         setLikeLoading(true);
         try {
             const token = await SecureStore.getItemAsync('access_token');
-            await fetch('http://192.168.1.38:3000/', {
+            await fetch('https://yudhan.web.id/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

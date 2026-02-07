@@ -3,7 +3,7 @@ import { SetContextLink } from "@apollo/client/link/context";
 import * as SecureStore from "expo-secure-store";
 
 const httpLink = new HttpLink({
-  uri: "http://192.168.1.38:3000/",
+  uri: "https://yudhan.web.id/",
 });
 
 const authLink = new SetContextLink(async (_, { headers }) => {
