@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb"
-import { getDB } from "../config/mongoDB.js"
+import { getDB } from "../config/mongodb.js"
 
 export default class Follow {
   static getCollection() {
