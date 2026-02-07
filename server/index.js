@@ -10,6 +10,7 @@ import { verifyToken } from './helpers/jwt.js';
 const server = new ApolloServer({
     typeDefs: [userTypeDefs, postTypeDefs, followTypeDefs],
     resolvers: [userResolvers, postResolvers, followResolvers],
+    introspection: true,
 })
 
 
@@ -17,6 +18,8 @@ const { url } = await startStandaloneServer(server, {
     listen: { port: 3000 },
 
     context: async ({ req, res }) => {
+
+        console.log("AUTH HEADER:", req.headers.authorization);
 
         async function authN() {
             const auth = req.headers.authorization

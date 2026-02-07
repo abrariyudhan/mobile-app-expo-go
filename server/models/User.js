@@ -66,8 +66,6 @@ export default class User {
 
     static async getUserById(id) {
         const collection = this.getCollection()
-        console.log(id, "<<<<")
-
         const users = await collection.aggregate([
             {
                 $match: {

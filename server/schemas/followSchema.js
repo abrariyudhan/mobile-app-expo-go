@@ -11,7 +11,7 @@ export const followTypeDefs = `#graphql
 
     type Query {
         getFollowers(userId: ID!): [Follow]
-        getFollowing(userId: ID!): [Follow]
+        getFollowings(userId: ID!): [Follow]
     }
 
     type Mutation {
@@ -25,7 +25,7 @@ export const followResolvers = {
       const followers = await Follow.getFollowers(args.userId);
       return followers;
     },
-    getFollowing: async (_, args) => {
+    getFollowings: async (_, args) => {
       const following = await Follow.getFollowing(args.userId);
       return following;
     },
