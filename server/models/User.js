@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb"
-import { getDB } from "../config/mongoDB.js"
+import { getDB } from "../config/mongodb.js"
 import { hashPassword, comparePassword } from "../helpers/bcrypt.js"
 import { signToken } from "../helpers/jwt.js"
 import validator from 'email-validator'
