@@ -19,8 +19,6 @@ const { url } = await startStandaloneServer(server, {
 
     context: async ({ req, res }) => {
 
-        console.log("AUTH HEADER:", req.headers.authorization);
-
         async function authN() {
             const auth = req.headers.authorization
             if (!auth) throw new Error("Unauthorized")
