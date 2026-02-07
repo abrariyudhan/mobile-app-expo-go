@@ -4,7 +4,7 @@ import { ApolloServer } from '@apollo/server';
 import { userResolvers, userTypeDefs } from './schemas/userSchema.js';
 import { postResolvers, postTypeDefs } from './schemas/postSchema.js';
 import { followResolvers, followTypeDefs } from './schemas/followSchema.js';
-import User from './models/user.js';
+import User from './models/User.js';
 import { verifyToken } from './helpers/jwt.js';
 
 const server = new ApolloServer({
@@ -15,7 +15,7 @@ const server = new ApolloServer({
 
 
 const { url } = await startStandaloneServer(server, {
-    listen: { port: 3000 },
+    listen: { port: process.env.PORT },
 
     context: async ({ req, res }) => {
 
